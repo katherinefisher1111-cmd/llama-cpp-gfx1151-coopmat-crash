@@ -5,6 +5,8 @@ backend** on AMD **gfx1151** (Ryzen AI Max+ 395 / Radeon 8060S, Strix Halo, Wind
 
 **English** | [中文](README.zh-CN.md)
 
+> Upstream report filed: [ggml-org/llama.cpp#33827](https://github.com/ggml-org/llama.cpp/issues/33827)
+
 ---
 
 ## TL;DR

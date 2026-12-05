@@ -5,6 +5,8 @@ Strix Halo，Windows 11）上的 bug 排查材料：复现步骤、二分证据�
 
 [English](README.md) | **中文**
 
+> 已向上游提交 issue：[ggml-org/llama.cpp#33827](https://github.com/ggml-org/llama.cpp/issues/33827)
+
 ---
 
 ## 一句话结论
