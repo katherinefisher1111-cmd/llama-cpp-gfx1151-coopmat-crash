@@ -1,0 +1,48 @@
+﻿# 崩溃前节点追踪（GGML_VK_TRACE=1）
+# 环境：自编 b13016 + PR #33710，默认 ubatch，提示词 "hi"（BOS+hi = 2 token）
+# 退出码 -1073740791 (0xC0000409)，stderr 无任何 assert/error 输出
+# 最后一行就是崩溃点：node 182 是 MUL_MAT，ne[1]=2（两个 token）
+
+
+# ---- 最后 40 行 ----
+
+[vktrace] 137 VIEW ne=73728,1,1,1
+[vktrace] 138 VIEW ne=73728,0,1,1
+[vktrace] 139 RESHAPE ne=2048,1,2,1
+[vktrace] 140 RESHAPE ne=2048,4,2,1
+[vktrace] 141 CPY ne=73728,0,1,1
+[vktrace] 142 REPEAT ne=2048,4,2,1
+[vktrace] 143 RMS_NORM ne=2048,4,2,1
+[vktrace] 145 GLU ne=512,2,1,1
+[vktrace] 146 UNARY ne=1,2,1,1
+[vktrace] 147 RESHAPE ne=9,8192,1,1
+[vktrace] 148 VIEW ne=4,2,1,1
+[vktrace] 149 MUL_MAT ne=2048,2,1,1
+[vktrace] 150 MUL ne=2048,2,1,1
+[vktrace] 151 ADD ne=2048,2,1,1
+[vktrace] 152 UNARY ne=4,2,1,1
+[vktrace] 155 RESHAPE ne=2048,4,2,1
+[vktrace] 156 RMS_NORM ne=2048,4,2,1
+[vktrace] 158 MUL ne=2048,4,2,1
+[vktrace] 159 VIEW ne=73728,1,1,1
+[vktrace] 160 SUM_ROWS ne=1,4,2,1
+[vktrace] 161 SCALE ne=1,4,2,1
+[vktrace] 162 UNARY ne=1,4,2,1
+[vktrace] 163 UNARY ne=1,4,2,1
+[vktrace] 164 CLAMP ne=1,4,2,1
+[vktrace] 165 SQRT ne=1,4,2,1
+[vktrace] 166 MUL ne=1,4,2,1
+[vktrace] 167 UNARY ne=1,4,2,1
+[vktrace] 169 RESHAPE ne=8192,2,1,1
+[vktrace] 170 RESHAPE ne=2048,4,2,1
+[vktrace] 171 RMS_NORM ne=2048,4,2,1
+[vktrace] 173 RESHAPE ne=8192,2,1,1
+[vktrace] 174 RESHAPE ne=8192,2,1,1
+[vktrace] 175 TRANSPOSE ne=2,8192,1,1
+[vktrace] 176 CONCAT ne=11,8192,1,1
+[vktrace] 177 VIEW ne=9,8192,1,1
+[vktrace] 178 RESHAPE ne=11,1,8192,1
+[vktrace] 179 CPY ne=73728,1,1,1
+[vktrace] 180 IM2COL ne=4,2,8192,1
+[vktrace] 181 RESHAPE ne=4,2,8192,1
+[vktrace] 182 MUL_MAT ne=1,2,8192,1

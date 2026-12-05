@@ -1,0 +1,10 @@
+# bisect.ps1 output
+bisect-output.txt
+
+# local model / binary paths
+*.gguf
+*.exe
+
+# OS noise
+Thumbs.db
+desktop.ini

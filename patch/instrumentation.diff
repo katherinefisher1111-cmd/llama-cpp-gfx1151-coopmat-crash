@@ -1,0 +1,20 @@
+﻿# 用于定位崩溃点的插桩（自编版本）
+# 作用：在 Vulkan 图执行的节点循环里，每执行一个节点就打印一行（stderr，带 fflush）
+# 崩溃是静默 fastfail，只有 stderr 立即 flush 才能留下最后一行
+#
+# 文件：ggml/src/ggml-vulkan/ggml-vulkan.cpp
+# 位置：ggml_backend_vk_graph_compute() 里 `for (int i = 0; i < cgraph->n_nodes; i++) {` 之后
+
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -16551,6 +16551,7 @@
+     for (int i = 0; i < cgraph->n_nodes; i++) {
++        if (getenv("GGML_VK_TRACE")) { fprintf(stderr, "[vktrace] %d %s ne=%lld,%lld,%lld,%lld\n", i, ggml_op_name(cgraph->nodes[i]->op), (long long)cgraph->nodes[i]->ne[0], (long long)cgraph->nodes[i]->ne[1], (long long)cgraph->nodes[i]->ne[2], (long long)cgraph->nodes[i]->ne[3]); fflush(stderr); }
+         if (first_node_in_batch) {
+             submit_node_idx = i;
+         }
+
+# 说明：
+# - 用环境变量 GGML_VK_TRACE=1 打开，不影响正常构建
+# - 崩溃时最后一行即崩溃节点：`[vktrace] 182 MUL_MAT ne=1,2,8192,1`
+# - ne[1] = 2 表示该步 decode 处理了 2 个 token，与本 bug 的触发条件一致

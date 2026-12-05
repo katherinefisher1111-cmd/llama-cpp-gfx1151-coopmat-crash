@@ -1,0 +1,35 @@
+﻿===== 系统 =====
+OS: Microsoft Windows 11 Pro 10.0.26300 build 26300
+CPU: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          
+物理内存: 31.6 GB（Windows 可见）
+GPU 驱动: 32.0.12079.1014  (8-1-2025)
+GPU: AMD Radeon(TM) 8060S Graphics
+
+===== Vulkan 设备（llama-bench --list-devices）=====
+llama-bench.exe : load_backend: loaded RPC backend from C:\llama-new2\ggml-rpc.dll
+所在位置 行:17 字符: 12
++ $lines += (& 'C:\llama-new2\llama-bench.exe' --list-devices 2>&1 | Ou ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (load_backend: l...w2\ggml-rpc.dll:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon(TM) 8060S Graphics (AMD proprietary driver) | uma: 1 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 
+0 | warp size: 64 | shared memory: 32768 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from C:\llama-new2\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\llama-new2\ggml-cpu-zen4.dll
+load_backend: loaded RPC backend from C:\llama-new2\ggml-rpc.dll
+load_backend: loaded Vulkan backend from C:\llama-new2\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\llama-new2\ggml-cpu-zen4.dll
+Available devices:
+  Vulkan0: AMD Radeon(TM) 8060S Graphics (114251 MiB, 108538 MiB free)
+
+===== 版本 =====
+llama-server.exe : version: 1.1.1-dev (build 12995, commit e86f02bcd)
+所在位置 行:19 字符: 12
++ $lines += (& 'C:\llama-new2\llama-server.exe' --version 2>&1 | Out-St ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (version: 1.1.1-...mmit e86f02bcd):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+built with Clang 22.1.8 for Windows x86_64
