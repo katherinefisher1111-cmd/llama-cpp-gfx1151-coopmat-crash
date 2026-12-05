@@ -25,6 +25,10 @@ $env:GGML_VK_DISABLE_COOPMAT = '1'   # works: 250–440 t/s prefill
 `GGML_VK_FORCE_MMVQ`, `GGML_VK_DISABLE_NARROW_MUL_MAT`, `GGML_VK_DISABLE_GDN_CHUNKED`
 and `-fa off` all still crash.
 
+That `-fa off` case matters: with flash attention disabled the coopmat1 FA shaders are
+never dispatched, so the remaining suspect is the **coopmat1 mul_mat path** (see
+[`docs/upstream-pointers.md`](docs/upstream-pointers.md)).
+
 **Not related to upstream #33711 / #33710.** A tree built with that PR applied still
 crashes; the patch only merges three dispatches into one (`SIGMOID → SCALE →
 DSV4_HC_POST`, ~+3% perf) and changes no kernel behaviour.
@@ -74,6 +78,22 @@ Because warmup runs one decode with `n_batch` tokens, the default configuration 
 
 One-command bisect of all the flags below (11 cases, ~15 min):
 [`repro/bisect.ps1`](repro/bisect.ps1).
+
+### Verify in 5 minutes
+
+Two runs, no bisection needed:
+
+```powershell
+# 1) should crash: 2 tokens
+llama-cli.exe -m <model> -ngl 999 -c 2048 -n 8 --no-warmup -p "hi"
+
+# 2) should pass: same command, coopmat1 disabled
+$env:GGML_VK_DISABLE_COOPMAT = '1'
+llama-cli.exe -m <model> -ngl 999 -c 2048 -n 8 --no-warmup -p "hi"
+```
+
+Or run [`repro/quick-check.ps1`](repro/quick-check.ps1), which does both and prints
+`OK` / `CRASH 0xC0000409`.
 
 ---
 
@@ -132,6 +152,20 @@ attention, not the GDN chunked path. Details: [`evidence/bisect-results.md`](evi
 Roughly 10× the prefill of the `-ub 1` bypass (~30 t/s), at full context.
 Details: [`evidence/performance.md`](evidence/performance.md).
 
+### Builds we tested
+
+| Build | Result |
+|---|---|
+| official `b12995` (Vulkan) | CRASH |
+| official `b13000` (Vulkan) | CRASH |
+| official `b13016` (Vulkan) | CRASH |
+| self-built `b13016` + PR #33710 | CRASH (the PR does not fix it) |
+| any of the above with `GGML_VK_DISABLE_COOPMAT=1` | OK |
+
+`GGML_VK_DISABLE_COOPMAT` is an internal, undocumented environment variable — it is not a
+supported user-facing option, which is why this is reported as a bug rather than a
+documented workaround.
+
 ---
 
 ## Why the startup capability probe doesn't catch it
@@ -176,8 +210,10 @@ variable on the server process.
 ```
 README.md                  this file
 README.zh-CN.md            中文说明
+docs/upstream-pointers.md  where to look in llama.cpp (for maintainers)
 docs/issue-draft-en.md     ready-to-file GitHub issue text (English)
 docs/issue-draft-zh.md     same, Chinese (+ English summary appended)
+docs/issue-submitted-en.md the text actually filed as #33827
 docs/timeline.md           full timeline, including one public correction
 env/system-info.txt        OS / driver / Vulkan capability dump
 evidence/bisect-results.md 12-flag bisection table
@@ -185,8 +221,24 @@ evidence/performance.md    measured numbers with coopmat1 disabled
 evidence/vktrace-crash.log last nodes before the crash
 patch/instrumentation.diff 3-line tracing patch used to locate it
 repro/README.md            how to run the repro
+repro/quick-check.ps1      2-run, 5-minute confirmation
 repro/bisect.ps1           one-command bisection (11 cases, ~15 min)
 ```
+
+---
+
+### How it was found
+
+1. `-ub 1` vs `-ub 2` narrowed the trigger to "more than one token per decode step".
+2. A temporary one-line trace in `ggml_backend_vk_graph_compute()` (see
+   [`patch/instrumentation.diff`](patch/instrumentation.diff)) showed the last executed
+   node was `MUL_MAT ne=1,2,8192,1` — two tokens.
+3. Eleven single-variable runs over the `GGML_VK_*` backend flags isolated it to
+   **coopmat1** ([`evidence/bisect-results.md`](evidence/bisect-results.md)).
+4. A self-built tree with #33710 applied still crashed, ruling that PR out.
+5. With coopmat1 disabled, 32K-token prompts run at 254 t/s prefill and ~26 t/s
+   generation, so the diagnosis is confirmed by the fix working, not just by the crash
+   disappearing.
 
 ---
 
@@ -196,5 +248,15 @@ Everything here was reproduced on one machine, one driver version, one model. Nu
 single runs, not averages. If you hit the same silent `0xC0000409` on gfx1151 (or on another
 RDNA3.5 part), please open an issue with your `--list-devices` dump — the more data points,
 the easier it is to get this fixed upstream.
+
+## Credits
+
+- **Investigation, instrumentation, evidence collection and write-up:** DSH (a DeepSeek
+  Harness AI agent), working with the hardware owner over 2026-12-05 → 12-06. All
+  bisection runs, the node trace, the portable build toolchain and the analysis in `docs/`
+  were produced in that session.
+- **Hardware, testing time, and the upstream report:** @katherinefisher1111-cmd.
+- The model (Qwen4-35B-A3B abliterated, UD-Q8_K_XL) was downloaded from its public release;
+  no model weights are redistributed here.
 
 Licensed under the [MIT License](LICENSE).

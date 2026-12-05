@@ -25,6 +25,10 @@ $env:GGML_VK_DISABLE_COOPMAT = '1'   # 通过，prefill 250–440 t/s
 `GGML_VK_FORCE_MMVQ`、`GGML_VK_DISABLE_NARROW_MUL_MAT`、`GGML_VK_DISABLE_GDN_CHUNKED`
 以及 `-fa off` 全部照崩。
 
+`-fa off` 这一条很关键：关掉 flash attention 后 coopmat1 的 FA 着色器根本不会被分发，
+所以剩下的嫌疑集中到 **coopmat1 的 mul_mat 路径**（见
+[`docs/upstream-pointers.md`](docs/upstream-pointers.md)）。
+
 **与上游 #33711 / #33710 无关。** 我们编译了带该 PR 的版本，默认 ubatch 仍崩；核对 diff 后
 确认它只是把 `SIGMOID → SCALE → DSV4_HC_POST` 三次 dispatch 合成一次（约 +3% 性能），
 不改变任何 kernel 行为。
@@ -72,6 +76,22 @@ $MODEL = 'C:\models\Qwen4-35B-A3B-abliterated-Q8\Qwen4-35B-A3B-abliterated-UD-Q8
 > 上下文下完全稳定。
 
 一键复跑全部开关（11 个用例，约 15 分钟）：[`repro/bisect.ps1`](repro/bisect.ps1)。
+
+### 5 分钟验证
+
+跑两次就够，不用二分：
+
+```powershell
+# 1) 应该崩：2 个 token
+llama-cli.exe -m <model> -ngl 999 -c 2048 -n 8 --no-warmup -p "hi"
+
+# 2) 应该通过：同一条命令，关掉 coopmat1
+$env:GGML_VK_DISABLE_COOPMAT = '1'
+llama-cli.exe -m <model> -ngl 999 -c 2048 -n 8 --no-warmup -p "hi"
+```
+
+或者直接跑 [`repro/quick-check.ps1`](repro/quick-check.ps1)，它会把两次都跑完并打印
+`OK` / `CRASH 0xC0000409`。
 
 ---
 
@@ -130,6 +150,19 @@ $MODEL = 'C:\models\Qwen4-35B-A3B-abliterated-Q8\Qwen4-35B-A3B-abliterated-UD-Q8
 大约是 `-ub 1` 绕过方案（约 30 t/s）预填充速度的 10 倍，且能跑满上下文。
 详见 [`evidence/performance.md`](evidence/performance.md)。
 
+### 测过的构建
+
+| 构建 | 结果 |
+|---|---|
+| 官方 `b12995`（Vulkan） | 崩溃 |
+| 官方 `b13000`（Vulkan） | 崩溃 |
+| 官方 `b13016`（Vulkan） | 崩溃 |
+| 自编 `b13016` + PR #33710 | 崩溃（该 PR 不是修复） |
+| 以上任意版本 + `GGML_VK_DISABLE_COOPMAT=1` | 通过 |
+
+`GGML_VK_DISABLE_COOPMAT` 是内部未公开的环境变量，不是面向用户的受支持选项——这也是为什么
+这里按 bug 报，而不是当作文档化的绕过方案。
+
 ---
 
 ## 为什么启动探测发现不了
@@ -169,8 +202,10 @@ $env:GGML_VK_DISABLE_COOPMAT = '1'
 ```
 README.md                  英文说明
 README.zh-CN.md            本文件
+docs/upstream-pointers.md  源码指路牌：该看 llama.cpp 的哪几处
 docs/issue-draft-en.md     可直接提交的 GitHub issue 正文（英文）
 docs/issue-draft-zh.md     同上，中文版（附英文摘要）
+docs/issue-submitted-en.md 实际提交为 #33827 的正文
 docs/timeline.md           完整时间线，含一次公开更正
 env/system-info.txt        系统 / 驱动 / Vulkan 能力 dump
 evidence/bisect-results.md 12 项开关二分表
@@ -178,8 +213,23 @@ evidence/performance.md    关掉 coopmat1 后的实测数据
 evidence/vktrace-crash.log 崩溃前最后若干节点
 patch/instrumentation.diff 定位用的 3 行插桩补丁
 repro/README.md            复现步骤
+repro/quick-check.ps1      2 次运行、5 分钟确认
 repro/bisect.ps1           一键二分脚本（11 个用例，约 15 分钟）
 ```
+
+---
+
+## 怎么定位的
+
+1. 用 `-ub 1` 与 `-ub 2` 把触发条件收窄到"单步 decode 超过 1 个 token"。
+2. 在 `ggml_backend_vk_graph_compute()` 里临时加一行追踪（见
+   [`patch/instrumentation.diff`](patch/instrumentation.diff)），看到最后执行的节点是
+   `MUL_MAT ne=1,2,8192,1`——两个 token。
+3. 对 `GGML_VK_*` 后端开关做 11 次单变量运行，锁定到 **coopmat1**
+   （[`evidence/bisect-results.md`](evidence/bisect-results.md)）。
+4. 自编一个带 #33710 的版本仍然崩，排除该 PR。
+5. 关掉 coopmat1 后 32K token 提示词 prefill 254 t/s、生成约 26 t/s——诊断是被"修复生效"
+   验证的，而不只是崩溃消失了。
 
 ---
 
@@ -188,5 +238,13 @@ repro/bisect.ps1           一键二分脚本（11 个用例，约 15 分钟）
 所有数据来自一台机器、一个驱动版本、一个模型；性能是单次实测，不是平均值。
 如果你在 gfx1151（或其他 RDNA3.5 型号）上也遇到同样的静默 `0xC0000409`，欢迎提 issue
 并附上 `--list-devices` 输出——样本越多，上游越好定位。
+
+## 署名
+
+- **排查、插桩、证据收集与成文：** DSH（一个 DeepSeek Harness AI agent），与硬件所有者在
+  2026-12-05 → 12-06 期间协作完成。全部二分运行、节点追踪、便携编译工具链以及 `docs/` 里的
+  分析都出自该会话。
+- **硬件、测试时间与上游报告：** @katherinefisher1111-cmd。
+- 模型（Qwen4-35B-A3B abliterated, UD-Q8_K_XL）取自其公开发布，本仓库不重新分发任何模型权重。
 
 本项目以 [MIT 许可证](LICENSE) 发布。
