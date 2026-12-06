@@ -28,6 +28,17 @@
 - 逐个二分后端开关：**`GGML_VK_DISABLE_COOPMAT=1` 通过，`DISABLE_COOPMAT2` 无效** → 根因是 cooperative matrix v1 路径
 - 关掉 coopmat1 后实测：2.6K / 10K / 32K token 提示词分别 373 / 402 / 254 t/s，生成约 27 t/s，全部正常
 
+## 12-06（白天）—— 根因：驱动
+
+- 维护者在 issue 里指出更可能是驱动问题
+- 用 gdb 抓栈：`__fastfail`(0xC0000409) 由 `amdvlk64.dll` 内部抛出，栈顶 20+ 帧全在驱动里
+- 升级驱动 `32.0.12079.1014`（2025-08-01）→ **`32.0.32029.2010`（2026-11-18，Adrenalin 26.11.2，Factory Reset 安装）**
+- 升级后：`test-backend-ops -o MUL_MAT` **2897/2897 全过**；Qwen4 默认 ubatch 通过，10K token 预填充 **534 t/s**、生成 25 t/s；同机 12 个旧模型无回归
+- 新驱动多报一个能力 `bf16: 1`（旧驱动 `0`）
+- 本机的 `GGML_VK_DISABLE_COOPMAT=1` 绕过参数已移除，恢复默认路径
+
 ## 更正
 
-早期把 PR #33710 当作“修复”是误判。核对 diff 后确认：它只是把 `SIGMOID → SCALE → DSV4_HC_POST` 三次 dispatch 合成一次（性能 +3%），不改变任何 kernel 行为；issue #33711 原文也写明“输出正确”。**真正的崩溃原因是 coopmat1。**
+早期把 PR #33710 当作“修复”是误判。核对 diff 后确认：它只是把 `SIGMOID → SCALE → DSV4_HC_POST` 三次 dispatch 合成一次（性能 +3%），不改变任何 kernel 行为；issue #33711 原文也写明“输出正确”。
+
+**第二次更正（12-06 白天）**：写下“真正的崩溃原因是 coopmat1”时，我们只知道“关掉 coopmat1 就不崩”，那是**症状所在的路径**，不是根因。栈回溯和升级驱动后的复测表明：根因是**旧版 AMD Windows 驱动在 coopmat1 路径上的 bug**，llama.cpp 本身没有问题，`GGML_VK_DISABLE_COOPMAT=1` 只是绕开了这条路径。

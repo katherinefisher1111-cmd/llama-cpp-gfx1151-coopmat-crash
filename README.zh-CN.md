@@ -1,4 +1,4 @@
-# AMD gfx1151（Strix Halo）Vulkan 静默崩溃：cooperative matrix v1 路径
+# AMD gfx1151（Strix Halo）Vulkan 静默崩溃：cooperative matrix v1 路径 —— **已在 Adrenalin 26.11.2 修复**
 
 这是一份 **llama.cpp Vulkan 后端**在 AMD **gfx1151**（Ryzen AI Max+ 395 / Radeon 8060S，
 Strix Halo，Windows 11）上的 bug 排查材料：复现步骤、二分证据、插桩补丁和性能数据。
@@ -9,9 +9,31 @@ Strix Halo，Windows 11）上的 bug 排查材料：复现步骤、二分证据�
 
 ---
 
-## 一句话结论
+## 更新 2026-12-06 —— 根因确认：是驱动问题
 
-只要**单次 decode 的 token 数 ≥ 2**，进程就以 `0xC0000409`（`__fastfail`）退出，
+栈回溯显示 `__fastfail`（`0xC0000409`）由 **`amdvlk64.dll` 内部**抛出，不在 ggml 代码里。
+升级显卡驱动后，崩溃消失：
+
+| | 升级前 | 升级后 |
+|---|---|---|
+| 驱动 | 32.0.12079.1014（2025-08-01） | **32.0.32029.2010（2026-11-18，Adrenalin 26.11.2）** |
+| `test-backend-ops -o MUL_MAT -b Vulkan0`（coopmat1 开） | 崩溃 `0xC0000409`，约 34 秒 | **通过 2897/2897**，约 140 秒 |
+| Qwen4-35B-A3B，默认 ubatch，无任何绕过 | 崩溃 | **通过** —— 10K token 预填充 534 t/s，生成 25 t/s |
+| 同机另外 12 个模型 | 正常 | 正常（无回归） |
+
+新驱动还多报告了一个能力：`bf16: 1`（旧驱动为 0）。
+
+**如果你在旧版 AMD Windows 驱动上遇到同样问题**：升级驱动即可。
+升不了的话，`GGML_VK_DISABLE_COOPMAT=1` 可以绕过（代价是预填充慢约 25%）。
+
+细节：[`evidence/driver-fix-confirmed.md`](evidence/driver-fix-confirmed.md)、
+[`evidence/gdb-backtrace-amdvlk.txt`](evidence/gdb-backtrace-amdvlk.txt)。
+
+---
+
+## 一句话结论（针对旧驱动仍然成立）
+
+只要**单次 decode 的 token 数 ≥ 2**，旧驱动上进程就以 `0xC0000409`（`__fastfail`）退出，
 **没有任何输出**——没有 `GGML_ASSERT`、没有 Vulkan 错误、没有 backtrace。
 每步 1 个 token（`-ub 1`）正常，2 个 token（`-ub 2`）立刻崩。
 
@@ -45,8 +67,9 @@ Qwen4-35B-A3B 只是我们手上最容易复现的样本——**任何在 gfx115
 | 设备 | Minisforum MS-S1 MAX / Ryzen AI Max+ 395 / **Radeon 8060S (gfx1151)** |
 | 内存 | 128 GB 统一内存；BIOS UMA 96 GB → Windows 可见 31.6 GB，Vulkan 可见 111.6 GB |
 | 系统 | Windows 11 Pro 26300 |
-| 驱动 | AMD Adrenalin 32.0.12079.1014（2025-08-01） |
-| Vulkan 设备 | `uma: 1, fp16: 1, warp size: 64, matrix cores: KHR_coopmat` |
+| 驱动（有问题） | 32.0.12079.1014（2025-08-01） |
+| 驱动（已修复） | **32.0.32029.2010**（2026-11-18，Adrenalin 26.11.2） |
+| Vulkan 设备 | `uma: 1, fp16: 1, bf16: 1（新驱动）, warp size: 64, matrix cores: KHR_coopmat` |
 | 模型 | Qwen4-35B-A3B abliterated, **UD-Q8_K_XL**（58.9 GB，arch `qwen4exp`） |
 | 版本 | 官方 b12995 / b13000 / b13016，以及自编 b13016（含 #33710） |
 
@@ -76,6 +99,19 @@ $MODEL = 'C:\models\Qwen4-35B-A3B-abliterated-Q8\Qwen4-35B-A3B-abliterated-UD-Q8
 > 上下文下完全稳定。
 
 一键复跑全部开关（11 个用例，约 15 分钟）：[`repro/bisect.ps1`](repro/bisect.ps1)。
+
+### 最快的复现（不需要模型）
+
+```powershell
+# 任意带 Vulkan 后端的 llama.cpp 构建，官方发布包就带这个工具
+.\test-backend-ops.exe -o MUL_MAT -b Vulkan0
+# 旧驱动：一分钟内 exit -1073740791 (0xC0000409)
+# 新驱动：PASS 2897/2897
+
+$env:GGML_VK_DISABLE_COOPMAT = '1'
+.\test-backend-ops.exe -o MUL_MAT -b Vulkan0
+# 旧驱动：PASS —— 确认绕过方案
+```
 
 ### 5 分钟验证
 
@@ -200,21 +236,23 @@ $env:GGML_VK_DISABLE_COOPMAT = '1'
 ## 目录结构
 
 ```
-README.md                  英文说明
-README.zh-CN.md            本文件
-docs/upstream-pointers.md  源码指路牌：该看 llama.cpp 的哪几处
-docs/issue-draft-en.md     可直接提交的 GitHub issue 正文（英文）
-docs/issue-draft-zh.md     同上，中文版（附英文摘要）
-docs/issue-submitted-en.md 实际提交为 #33827 的正文
-docs/timeline.md           完整时间线，含一次公开更正
-env/system-info.txt        系统 / 驱动 / Vulkan 能力 dump
-evidence/bisect-results.md 12 项开关二分表
-evidence/performance.md    关掉 coopmat1 后的实测数据
-evidence/vktrace-crash.log 崩溃前最后若干节点
-patch/instrumentation.diff 定位用的 3 行插桩补丁
-repro/README.md            复现步骤
-repro/quick-check.ps1      2 次运行、5 分钟确认
-repro/bisect.ps1           一键二分脚本（11 个用例，约 15 分钟）
+README.md                     英文说明
+README.zh-CN.md               本文件
+docs/issue-update-driver-fixed.md 贴到 #33827 的更新（驱动 bug，已修复）
+docs/upstream-pointers.md     源码指路牌：该看 llama.cpp 的哪几处（旧驱动仍有参考价值）
+docs/issue-draft-en.md        最初提交的 issue 正文
+docs/issue-submitted-en.md    实际提交为 #33827 的正文
+docs/timeline.md              完整时间线，含两次公开更正
+env/system-info.txt           系统 / 驱动 / Vulkan 能力 dump（旧驱动）
+evidence/driver-fix-confirmed.md  升级驱动前后的对照结果
+evidence/gdb-backtrace-amdvlk.txt gdb 原始栈：fastfail 在 amdvlk64.dll 内部
+evidence/bisect-results.md    12 项开关二分表
+evidence/performance.md       关掉 coopmat1 后的实测数据（旧驱动）
+evidence/vktrace-crash.log    崩溃前最后若干节点
+patch/instrumentation.diff    定位用的 3 行插桩补丁
+repro/README.md               复现步骤
+repro/quick-check.ps1         2 次运行、5 分钟确认
+repro/bisect.ps1              一键二分脚本（11 个用例，约 15 分钟）
 ```
 
 ---

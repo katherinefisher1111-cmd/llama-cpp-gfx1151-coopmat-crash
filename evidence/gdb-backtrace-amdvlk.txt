@@ -1,0 +1,170 @@
+﻿[New Thread 19448.0x4200]
+[New Thread 19448.0x3b78]
+[New Thread 19448.0x3a60]
+gdb.exe : warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatab
+asehelper.dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(1) tid(1368) 80070002 系统找不到指定的文件。
+所在位置 行:4 字符: 1
++ & $gdb --batch -ex 'set pagination off' -ex 'run' -ex 'bt 20' -ex 'in ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: onecor...002 系统找不到指定的文件。:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: onecore\windows\directx\database\helperlibrary\lib\directxdatabasehelper.cpp(2296)\directxdatabasehelper.dll!0
+0007FF9D990442A: (caller: 00007FF9DC801E52) ReturnHr(2) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecoreuap\internal\windows\inc\private\dxgi\dxgieffectutility.h(75)\dxgi.dll!00007FF9DC7F7FE2: (caller: 00007
+FF9DC8008D5) ReturnHr(1) tid(1368) 80070490 找不到元素。
+warning: onecoreuap\internal\windows\inc\private\dxgi\dxgieffectutility.h(75)\dxgi.dll!00007FF9DC7F7FE2: (caller: 00007
+FF9DC8008EE) ReturnHr(2) tid(1368) 80070490 找不到元素。
+warning: onecoreuap\internal\windows\inc\private\dxgi\dxgieffectutility.h(55)\dxgi.dll!00007FF9DC80093B: (caller: 00007
+FF9DC81BA01) ReturnHr(3) tid(1368) 80070490 找不到元素。
+warning: onecoreuap\windows\directx\dxg\dxgi\dll\dxgi.cpp(3117)\dxgi.dll!00007FF9DC81BA1D: (caller: 00007FF9DC7D8C88) L
+ogHr(1) tid(1368) 80070490 找不到元素。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(3) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(4) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(5) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(6) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(7) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(8) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(9) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(10) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(11) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(12) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(13) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(14) tid(1368) 80070002 系统找不到指定的文件。
+[New Thread 19448.0x21a8]
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(15) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(16) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(17) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(18) tid(1368) 80070002 系统找不到指定的文件。
+ggml_vulkan: Found 1 Vulkan devices:
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(19) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(20) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(21) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(22) tid(1368) 80070002 系统找不到指定的文件。
+ggml_vulkan: 0 = AMD Radeon(TM) 8060S Graphics (AMD proprietary driver) | uma: 1 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 
+0 | warp size: 64 | shared memory: 32768 | int dot: 1 | matrix cores: KHR_coopmat
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(23) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(24) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(25) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(26) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(27) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(28) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(29) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(30) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(31) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(32) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(33) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(34) tid(1368) 80070002 系统找不到指定的文件。
+[New Thread 19448.0x29a4]
+[New Thread 19448.0x4c0c]
+Testing 2 devices
+
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(35) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(36) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(37) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(38) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(39) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(40) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(41) tid(1368) 80070002 系统找不到指定的文件。
+warning: onecore\windows\directx\database\helperlibrary\lib\perappusersettingsqueryimpl.cpp(135)\directxdatabasehelper.
+dll!00007FF9D990C646: (caller: 00007FF9D990C4FC) ReturnHr(42) tid(1368) 80070002 系统找不到指定的文件。
+Backend 1/2: Vulkan0
+  Device description: AMD Radeon(TM) 8060S Graphics
+  Device memory: 114251 MB (108538 MB free)
+
+[New Thread 19448.0x4df4]
+[New Thread 19448.0x36f4]
+[New Thread 19448.0x1f1c]
+[New Thread 19448.0x1ff8]
+[New Thread 19448.0x3bdc]
+[New Thread 19448.0x34e8]
+[New Thread 19448.0x4250]
+[New Thread 19448.0xe80]
+[New Thread 19448.0x4a7c]
+[New Thread 19448.0x1ffc]
+[New Thread 19448.0x482c]
+[Thread 19448.0x4df4 exited with code 0]
+[New Thread 19448.0x1ebc]
+[Thread 19448.0x36f4 exited with code 0]
+[New Thread 19448.0x3f6c]
+[New Thread 19448.0x57a4]
+[New Thread 19448.0xac8]
+[Thread 19448.0x1f1c exited with code 0]
+[New Thread 19448.0x3ee4]
+[Thread 19448.0xac8 exited with code 0]
+[Thread 19448.0x1ff8 exited with code 0]
+[Thread 19448.0x3bdc exited with code 0]
+[Thread 19448.0xe80 exited with code 0]
+[Thread 19448.0x1ffc exited with code 0]
+[Thread 19448.0x34e8 exited with code 0]
+[Thread 19448.0x482c exited with code 0]
+[Thread 19448.0x4a7c exited with code 0]
+[Thread 19448.0x3f6c exited with code 0]
+[Thread 19448.0x57a4 exited with code 0]
+[Thread 19448.0x1ebc exited with code 0]
+[Thread 19448.0x3ee4 exited with code 0]
+[Thread 19448.0x4250 exited with code 0]
+gdb: unknown target exception 0xc0000409 at 0x7ff94a74e329
+
+Thread 1 received signal ?, Unknown signal.
+0x00007ff94a74e329 in amdvlk64!?is_destroyed@?$singleton@V?$set@PEBVvoid_caster@void_cast_detail@serialization@boost@@Uvoid_caster_compare@234@V?$allocator@PEBVvoid_caster@void_cast_detail@serialization@boost@@@std@@@std@@@serialization@boost@@SA_NXZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#0  0x00007ff94a74e329 in amdvlk64!?is_destroyed@?$singleton@V?$set@PEBVvoid_caster@void_cast_detail@serialization@boost@@Uvoid_caster_compare@234@V?$allocator@PEBVvoid_caster@void_cast_detail@serialization@boost@@@std@@@std@@@serialization@boost@@SA_NXZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#1  0x00007ff949b51bea in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#2  0x00007ff949b51c21 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#3  0x00007ff948d4d6b7 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#4  0x00007ff948e536f7 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#5  0x00007ff948e69209 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#6  0x00007ff948e67157 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#7  0x00007ff948cf68a1 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#8  0x00007ff948cfba00 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#9  0x00007ff948d03c5c in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#10 0x00007ff948d047aa in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#11 0x00007ff949012a08 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#12 0x00007ff949a96cf6 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#13 0x00007ff9497282b6 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#14 0x00007ff949727f48 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#15 0x00007ff949728ad7 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#16 0x00007ff949a971ae in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#17 0x00007ff949a969a0 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#18 0x00007ff94829d746 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+#19 0x00007ff94829d841 in amdvlk64!??0?$singleton@V?$extended_type_info_typeid@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@serialization@boost@@@serialization@boost@@IEAA@XZ () from C:\Windows\System32\DriverStore\FileRepository\u0419550.inf_amd64_3e28d62a36f9ddf3\B417915\amdvlk64.dll
+rip            0x7ff94a74e329      0x7ff94a74e329 <amdvlk64!?is_destroyed@?$singleton@V?$set@PEBVvoid_caster@void_cast_detail@serialization@boost@@Uvoid_caster_compare@234@V?$allocator@PEBVvoid_caster@void_cast_detail@serialization@boost@@@std@@@std@@@serialization@boost@@SA_NXZ+1878809>
